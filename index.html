@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Algebra Quest — Learn & Play</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Algebra Quest ⚔️</h1>
+      <div class="controls">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <button id="startBtn">Start</button>
+        <button id="resetBtn" title="Reset progress">Reset</button>
+      </div>
+    </header>
+
+    <section class="game">
+      <div class="left">
+        <div class="meta">
+          <div><strong>Score</strong><div id="score">0</div></div>
+          <div><strong>Streak</strong><div id="streak">0</div></div>
+          <div><strong>Time</strong><div id="timer">—</div></div>
+        </div>
+
+        <div class="question-card" id="questionCard" aria-live="polite">
+          <div id="question">Press Start to begin!</div>
+        </div>
+
+        <div class="answer-area">
+          <input id="answerInput" type="text" inputmode="numeric" placeholder="Type your answer" autocomplete="off" />
+          <button id="submitBtn">Submit</button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+      </div>
+
+      <aside class="right">
+        <div class="achievements-panel">
+          <h2>Achievements</h2>
+          <ul id="achList">
+            <!-- dynamically filled -->
+          </ul>
+        </div>
+
+        <div class="stats-panel">
+          <h2>Best Scores</h2>
+          <div><strong>Easy:</strong> <span id="bestEasy">0</span></div>
+          <div><strong>Medium:</strong> <span id="bestMedium">0</span></div>
+          <div><strong>Hard:</strong> <span id="bestHard">0</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <small>Hints: press <kbd>Enter</kbd> to submit. Achievements make a silly sound 🎵</small>
+    </footer>
+  </main>
+
+  <!-- achievement pop-up container -->
+  <div id="achPopupContainer" aria-live="assertive"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
